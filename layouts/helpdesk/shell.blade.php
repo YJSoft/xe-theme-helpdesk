@@ -1,5 +1,16 @@
 @load('theme.css')
 @php
+    $header = preg_replace('~<!--.*?-->|<(script|style)\b[^>]*>.*?</\1\s*>~is', '', (string) Context::getHtmlHeader());
+    $hasViewport = preg_match('~<meta\b[^>]*\sname\s*=\s*["\']?viewport(?=["\'\s/>])~i', $header);
+    foreach (Context::getMetaTag() as $meta) {
+        if (!$meta['is_http_equiv'] && strcasecmp($meta['name'], 'viewport') === 0) {
+            $hasViewport = true;
+            break;
+        }
+    }
+    if (!$hasViewport) {
+        Context::addMetaTag('viewport', 'width=device-width, initial-scale=1');
+    }
     $brand = !empty($layout_info->site_name) ? $layout_info->site_name : 'Helpdesk';
     $links = !empty($GNB->list) ? $GNB->list : array();
 @endphp
