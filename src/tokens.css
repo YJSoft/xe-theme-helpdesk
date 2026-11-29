@@ -1,0 +1,17 @@
+:root {
+  --xt-helpdesk-paper: #e9edf1;
+  --xt-helpdesk-surface: #fbfcfe;
+  --xt-helpdesk-ink: #16283a;
+  --xt-helpdesk-muted: #4d6275;
+  --xt-helpdesk-line: #bdc9d3;
+  --xt-helpdesk-accent: #a51855;
+  --xt-helpdesk-button: #9d1d58;
+  --xt-helpdesk-button-ink: white;
+  --xt-helpdesk-focus: #ff9bc8;
+  --xt-helpdesk-mast: #192c3d;
+  --xt-helpdesk-mast-ink: #f3f6f9;
+  --xt-helpdesk-mast-rule: #536373;
+  --xt-helpdesk-mast-active: #ffafd1;
+  --xt-helpdesk-register-heading: #dae2e9;
+  --xt-helpdesk-notice-paper: #f9f1f5;
+}

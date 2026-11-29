@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout version="0.2">
+    <title xml:lang="ko">Helpdesk 레이아웃</title>
+    <title xml:lang="en">Helpdesk Layout</title>
+    <description xml:lang="ko">기술 지원 포럼에 어울리는 Helpdesk 레이아웃입니다.</description>
+    <version>1.0.0</version>
+    <date>2026-11-29</date>
+    <author link="https://github.com/YJSoft"><name xml:lang="ko">YJSoft</name></author>
+    <license>GPL-2.0-or-later</license>
+    <menus><menu name="GNB" maxdepth="2" default="true"><title xml:lang="ko">사이트 메뉴</title></menu></menus>
+    <extra_vars><var name="site_name" type="text"><title xml:lang="ko">사이트 이름</title><description xml:lang="ko">상단과 하단에 표시할 이름입니다.</description></var></extra_vars>
+</layout>

@@ -1,0 +1,177 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Almanac (by request)
+ * nav: site menu and account links · signature: numbered question register and category rail
+ * states: populated, empty, filtered, private · v2.0.0 */
+/* Hallmark · pre-emit critique: preserve the reading order and usable controls when columns collapse. */
+:root {
+  --xt-helpdesk-paper: #e9edf1;
+  --xt-helpdesk-surface: #fbfcfe;
+  --xt-helpdesk-ink: #16283a;
+  --xt-helpdesk-muted: #4d6275;
+  --xt-helpdesk-line: #bdc9d3;
+  --xt-helpdesk-accent: #a51855;
+  --xt-helpdesk-button: #9d1d58;
+  --xt-helpdesk-button-ink: white;
+  --xt-helpdesk-focus: #ff9bc8;
+  --xt-helpdesk-mast: #192c3d;
+  --xt-helpdesk-mast-ink: #f3f6f9;
+  --xt-helpdesk-mast-rule: #536373;
+  --xt-helpdesk-mast-active: #ffafd1;
+  --xt-helpdesk-register-heading: #dae2e9;
+  --xt-helpdesk-notice-paper: #f9f1f5;
+}
+
+.xt-helpdesk .flex {
+  display: flex;
+}
+.xt-helpdesk .items-center {
+  align-items: center;
+}
+.xt-helpdesk .justify-between {
+  justify-content: space-between;
+}
+
+/* Component controls are scoped separately so XE content and editor toolbars keep their own styles. */
+.xt-helpdesk {
+  color: var(--ink); font: 16px/1.6 var(--sans); text-align: start; overflow-wrap: anywhere;
+  --sans: "Inter", "Pretendard", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+  --serif: "Source Han Serif K", "Noto Serif CJK KR", "NanumMyeongjo", Georgia, serif;
+  --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+}
+.xt-helpdesk.xt-site { min-height: 100vh; background: var(--paper); display: flex; flex-direction: column; }
+.xt-helpdesk :is(.xt-mast-inner,.xt-site-menu,.xt-stage,.xt-foot) { box-sizing: border-box; width: min(100% - 2.5rem, var(--width, 1120px)); margin-inline: auto; }
+.xt-helpdesk .xt-stage { flex: 1; padding-block: clamp(1.5rem,5vw,5rem); min-width: 0; }
+.xt-helpdesk :is(.xt-mast-inner,.xt-account,.xt-site-menu,.xt-tools,.xt-tabs,.xt-pager,.xt-heading,.xt-foot,.xt-byline) { display:flex; align-items:center; gap:1rem; flex-wrap:wrap; }
+.xt-helpdesk .xt-mast-inner,.xt-helpdesk .xt-foot,.xt-helpdesk .xt-heading { justify-content:space-between; }
+.xt-helpdesk .xt-mast-inner { min-height: 5.2rem; padding-block:.65rem; }
+.xt-helpdesk :is(.xt-brand,.xt-account a,.xt-menu-item a,.xt-foot a,.xt-action,.xt-entry a,.xt-tabs a,.xt-tools a,.xt-account-nav a,.xt-categories a,.xt-pager a,.xt-return,.xt-mail a) { color:inherit; text-decoration:none; }
+.xt-helpdesk :is(.xt-account,.xt-site-menu,.xt-foot,.xt-byline,.xt-label,.xt-return,.xt-tools,.xt-account-nav,.xt-tabs,.xt-categories,.xt-pager,.xt-search,.xt-check) { font-family:var(--sans); font-size:.89rem; }
+.xt-helpdesk .xt-brand { display:inline-flex; align-items:center; gap:.6em; font-size:1.65rem; line-height:1.1; font-weight:750; letter-spacing:-.05em; }
+.xt-helpdesk .xt-brand b { color:var(--accent); }
+.xt-helpdesk .xt-site-menu { border-top:1px solid var(--line); gap:1.5rem; }
+.xt-helpdesk .xt-menu-item { display:inline-flex; align-items:center; position:relative; }
+.xt-helpdesk .xt-menu-item > a,.xt-helpdesk .xt-account a { padding:.48rem .12rem; }
+.xt-helpdesk .xt-menu-item summary { cursor:pointer; list-style:none; min-width:1.8rem; text-align:center; }
+.xt-helpdesk .xt-menu-item ul { background:var(--surface); border:1px solid var(--line); list-style:none; padding:.65rem; position:absolute; z-index:5; min-width:8rem; margin:0; }
+.xt-helpdesk :is(.xt-tools,.xt-tabs,.xt-categories,.xt-account-nav,.xt-pager) a { display:inline-flex; padding:.35rem .35rem; align-items:center; }
+.xt-helpdesk :is(.xt-tools,.xt-categories,.xt-account-nav,.xt-tabs,.xt-pager,.xt-site-menu) [aria-current] { color:var(--accent); box-shadow: inset 0 -2px currentColor; font-weight:700; }
+.xt-helpdesk :is(.xt-mast a,.xt-entry h2 a,.xt-letter a,.xt-tools a,.xt-foot a,.xt-return,.xt-mail a):hover { text-decoration:underline; text-underline-offset:.2em; }
+.xt-helpdesk :focus-visible { outline:3px solid var(--focus,var(--accent)); outline-offset:3px; }
+.xt-helpdesk .xt-skip { position:absolute; z-index:20; padding:.65rem; background:var(--surface); color:var(--ink); transform:translateY(-150%); }
+.xt-helpdesk .xt-skip:focus { transform:none; }
+.xt-helpdesk .xt-foot { border-top:1px solid var(--line); padding-block:1rem 2rem; color:var(--muted); }
+.xt-helpdesk.xt-board,.xt-helpdesk.xt-account-page { background:var(--paper); box-sizing:border-box; padding:clamp(1rem,3vw,2.4rem); }
+.xt-helpdesk .xt-stage > :is(.xt-board,.xt-account-page) { padding:0; }
+.xt-helpdesk .xt-heading { gap:1rem; margin:0 0 clamp(1.4rem,3.2vw,2.8rem); align-items:baseline; }
+.xt-helpdesk :is(.xt-heading h1,.xt-article h1,.xt-panel > h1,.xt-panel > .signin h1,.xt-letter h2) { color:var(--ink); font-family:var(--display); line-height:1.15; letter-spacing:-.055em; margin:0; font-size:clamp(2rem,4.6vw,4rem); }
+.xt-helpdesk .xt-entry { min-width:0; }
+.xt-helpdesk .xt-entry h2 { color:var(--ink); font-family:var(--display); line-height:1.3; letter-spacing:-.035em; margin:0; font-size:1.25rem; }
+.xt-helpdesk .xt-entry h2 a { font:inherit; color:inherit; }
+.xt-helpdesk .xt-byline { gap:.8rem; font-size:.8rem; color:var(--muted); }
+.xt-helpdesk .xt-byline time { font-variant-numeric:tabular-nums; }
+.xt-helpdesk .xt-label { color:var(--accent); font-weight:bold; }
+.xt-helpdesk .xt-search { display:flex; gap:.45rem; align-items:stretch; min-width:0; padding:0; margin:0; }
+.xt-helpdesk .xt-search :is(input,select,button),.xt-helpdesk .xt-fields :is(input:not([type=checkbox]),button),.xt-helpdesk .xt-tools :is(select,button),.xt-helpdesk .xt-mailbox > form > button {
+  box-sizing:border-box; min-width:0; min-height:2.65rem; border:1px solid var(--line); border-radius:var(--radius,2px); padding:.45rem .75rem; font:inherit; background:var(--surface); color:var(--ink); }
+.xt-helpdesk .xt-search input { flex:1; width:4rem; }
+.xt-helpdesk .xt-search select { max-width:38%; }
+.xt-helpdesk .xt-search button,.xt-helpdesk .xt-tools button { cursor:pointer; }
+.xt-helpdesk .xt-action,.xt-helpdesk .xt-fields button.xt-action { display:inline-flex; justify-content:center; align-items:center; gap:.3rem; padding:.58rem 1rem; min-height:2.6rem; box-sizing:border-box; background:var(--button); color:var(--button-ink); border:1px solid var(--button); border-radius:var(--radius,2px); font:600 .92rem/1.3 var(--sans); text-decoration:none; }
+.xt-helpdesk .xt-action:hover { filter:brightness(.92); }
+.xt-helpdesk .xt-filter,.xt-helpdesk .xt-empty { margin:1rem 0; color:var(--muted); }
+.xt-helpdesk .xt-filter a { color:var(--accent); }
+.xt-helpdesk .xt-empty { border-block:1px solid var(--line); padding:2rem .25rem; }
+.xt-helpdesk .xt-pager { margin-top:2rem; justify-content:center; }
+.xt-helpdesk .xt-return { display:inline-block; margin-block:.25rem 1.5rem; color:var(--accent); }
+.xt-helpdesk .xt-article,.xt-helpdesk .xt-letter { max-width:var(--measure,48rem); margin:auto; }
+.xt-helpdesk .xt-article > header,.xt-helpdesk .xt-letter { border-bottom:1px solid var(--line); padding-bottom:1rem; }
+.xt-helpdesk .xt-article > header h1 { margin-top:.4rem; }
+.xt-helpdesk .xt-prose { font-size:1.075rem; line-height:1.85; padding-block:1rem; overflow-x:auto; }
+.xt-helpdesk .xt-prose img,.xt-helpdesk .xt-letter img { max-width:100%; height:auto; }
+.xt-helpdesk .xt-files,.xt-helpdesk .xt-letter .xe_content { margin-block:1.25rem; }
+.xt-helpdesk .xt-tools { gap:.7rem; margin-block:1.25rem; }
+.xt-helpdesk .xt-account-page { display:grid; grid-template-columns:minmax(0,1fr); gap:1.8rem; }
+.xt-helpdesk .xt-account-nav { display:flex; flex-wrap:wrap; align-content:start; gap:.3rem .65rem; }
+.xt-helpdesk .xt-panel { box-sizing:border-box; min-width:0; margin-inline:auto; width:100%; max-width:var(--measure,48rem); }
+.xt-helpdesk .xt-panel > h1 { font-size:clamp(1.7rem,3vw,2.6rem); margin-bottom:1.25rem; }
+.xt-helpdesk .xt-fields { display:grid; gap:1rem; max-width:30rem; }
+.xt-helpdesk .xt-fields label:not(.xt-check) { display:grid; gap:.3rem; }
+.xt-helpdesk .xt-fields .xt-action { justify-self:start; }
+.xt-helpdesk .xt-keep { color:var(--muted); font-size:.85rem; margin:0; }
+.xt-helpdesk .xt-check:not(:has(:checked)) + .xt-keep { display:none; }
+.xt-helpdesk .xt-alert,.xt-helpdesk .message.error { border-inline-start:3px solid var(--accent); padding:.5rem .85rem; }
+.xt-helpdesk .xt-mail { display:grid; grid-template-columns:minmax(0,1fr) auto auto auto; gap:1rem; align-items:center; border-block-start:1px solid var(--line); padding:.8rem .1rem; }
+.xt-helpdesk .xt-mail :is(span,time) { color:var(--muted); font-size:.85rem; }
+.xt-helpdesk .xt-unread { font-weight:700; }
+.xt-helpdesk .xt-tabs { margin-block:1rem; border-bottom:1px solid var(--line); }
+.xt-helpdesk .xt-legacy { display:flow-root; }
+.xt-helpdesk .xt-legacy :is(.control-group,.btnArea,.write_author,.write_option) { margin-block:1rem; }
+.xt-helpdesk .xt-legacy :is(.table,.write_table,.exForm) { width:100%; border-collapse:collapse; }
+.xt-helpdesk .xt-legacy :is(.table,.write_table,.exForm) :is(td,th) { padding:.5rem; border-bottom:1px solid var(--line); text-align:start; }
+.xt-helpdesk .xt-legacy :is(.btn,.btn_insert,.iText,.control-group input:not([type=checkbox]):not([type=radio]),.control-group select,.btnArea select,#message_title,.write_header input) { box-sizing:border-box; max-width:100%; background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:var(--radius,2px); padding:.5rem .65rem; height:auto; font:inherit; }
+.xt-helpdesk .xt-legacy :is(.btn,.btn_insert) { cursor:pointer; display:inline-block; text-decoration:none; }
+.xt-helpdesk .xt-legacy :is(.btn-inverse,.btn-primary,.btn_insert) { background:var(--button); color:var(--button-ink); }
+.xt-helpdesk .xt-legacy .controls { margin-block:.25rem .9rem; }
+.xt-helpdesk .xt-legacy .help-inline,.xt-helpdesk .xt-legacy .help-block { color:var(--muted); font-size:.875rem; }
+.xt-helpdesk .xt-legacy .pagination ul { display:flex; gap:.75rem; flex-wrap:wrap; list-style:none; padding:0; }
+.xt-helpdesk .xt-legacy :is(.control-label,dt) { font-weight:650; }
+.xt-helpdesk .xt-legacy dd { margin:0 0 .75rem; }
+.xt-helpdesk .xt-legacy :is(.write_header,.write_editor,.write_footer,.context_message) { margin-block:1rem; }
+.xt-helpdesk .xt-legacy .write_header input[name=title] { width:min(100%,40rem); }
+.xt-helpdesk .xt-discussion { max-width:var(--measure,48rem); margin:2rem auto; }
+.xt-helpdesk .xt-discussion .feedback { list-style:none; padding:0; }
+.xt-helpdesk .xt-discussion .feedback > li { border-top:1px solid var(--line); padding:1rem 0; }
+.xt-helpdesk .xt-discussion .fileList .files { display:none; }
+.xt-helpdesk .xt-photo { display:block; margin:0; overflow:hidden; }
+.xt-helpdesk .xt-photo img { width:100%; height:auto; display:block; }
+.xt-helpdesk .xt-categories { display:flex; gap:.2rem .75rem; flex-wrap:wrap; }
+.xt-helpdesk .xt-subhead { font-size:.95rem; font-weight:700; margin:0 0 .6rem; color:var(--muted); }
+@media (min-width:800px){
+  .xt-helpdesk.xt-account-page:has(> .xt-account-nav) { grid-template-columns:minmax(10rem,1fr) minmax(0,4fr); }
+  .xt-helpdesk .xt-account-nav { flex-direction:column; align-items:flex-start; border-inline-end:1px solid var(--line); padding-inline-end:1rem; }
+}
+@media (max-width:600px){
+  .xt-helpdesk :is(.xt-mast-inner,.xt-site-menu,.xt-stage,.xt-foot) { width:calc(100% - 2rem); }
+  .xt-helpdesk .xt-mast-inner { min-height:3.5rem; gap:.5rem; }
+  .xt-helpdesk .xt-account { gap:.55rem; }
+  .xt-helpdesk .xt-mail { grid-template-columns:minmax(0,1fr) auto; gap:.3rem .6rem; }
+  .xt-helpdesk .xt-legacy .table { display:block; overflow-x:auto; }
+  .xt-helpdesk .xt-heading { align-items:center; }
+  .xt-helpdesk .xt-heading h1 { font-size:2.1rem; }
+}
+body:has(.xt-helpdesk.xt-site) { margin:0; }
+.xt-helpdesk .xt-search-scope { --pico-border-radius:2px; --pico-spacing:.7rem; --pico-form-element-spacing-horizontal:.75rem; --pico-form-element-spacing-vertical:.5rem; }
+.xt-helpdesk a.xt-action,.xt-helpdesk button.xt-action { color:var(--button-ink); }
+.xt-helpdesk .xt-action:active,.xt-helpdesk .xt-search button:active { transform:translateY(1px); }
+.xt-helpdesk .xt-fields :is(button,input):disabled,.xt-helpdesk .xt-search :disabled { opacity:.6; cursor:not-allowed; }
+.xt-helpdesk .xt-legacy :is(.btn-group,.btnArea) { display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; }
+@media (prefers-reduced-motion:reduce) {
+  .xt-helpdesk :is(.xt-action,.xt-search button):active { transform:none; }
+}
+.xt-helpdesk .xt-search :is(input,select,button),.xt-helpdesk .xt-fields input:not([type=checkbox]),.xt-helpdesk .xt-tools select { border-color:var(--muted); }
+
+
+.xt-helpdesk { --paper:var(--xt-helpdesk-paper); --surface:var(--xt-helpdesk-surface); --ink:var(--xt-helpdesk-ink); --muted:var(--xt-helpdesk-muted); --line:var(--xt-helpdesk-line); --accent:var(--xt-helpdesk-accent); --button:var(--xt-helpdesk-button); --button-ink:var(--xt-helpdesk-button-ink); --display:var(--sans); }
+.xt-helpdesk .xt-mast { background:var(--xt-helpdesk-mast); color:var(--xt-helpdesk-mast-ink); }
+.xt-helpdesk .xt-mast-inner { min-height:4rem; }
+.xt-helpdesk .xt-brand b { color:var(--xt-helpdesk-focus); font:700 1.2em var(--mono); letter-spacing:-.18em; margin-right:.1em; }
+.xt-helpdesk .xt-site-menu { border-color:var(--xt-helpdesk-mast-rule); font-size:.8rem; }
+.xt-helpdesk .xt-site-menu [aria-current] { color:var(--xt-helpdesk-mast-active); }
+.xt-helpdesk .xt-menu-item ul { color:var(--ink); }
+.xt-helpdesk .xt-index { display:grid; grid-template-columns:minmax(10rem,1fr) minmax(0,3.6fr); gap:clamp(1.2rem,4vw,4rem); align-items:start; }
+.xt-helpdesk .xt-index-aside { border-top:3px solid var(--ink); padding-top:.8rem; }
+.xt-helpdesk .xt-index-aside .xt-categories { display:grid; }
+.xt-helpdesk .xt-index-aside .xt-categories a { border-bottom:1px solid var(--line); }
+.xt-helpdesk .xt-index-aside details summary { cursor:pointer; font-weight:700; }
+.xt-helpdesk .xt-register { background:var(--surface); border-top:3px solid var(--ink); box-shadow:0 1px 0 var(--line); }
+.xt-helpdesk .xt-register .xt-search { padding:1rem; border-bottom:1px solid var(--line); }
+.xt-helpdesk .xt-band { display:flex; justify-content:space-between; background:var(--xt-helpdesk-register-heading); font:600 .78rem/1.4 var(--mono); color:var(--ink); padding:.55rem 1.1rem; }
+.xt-helpdesk .xt-entry { border-bottom:1px solid var(--line); padding:.95rem 1.1rem; }
+.xt-helpdesk .xt-entry h2 { font:650 1.1rem/1.35 var(--sans); }
+.xt-helpdesk .xt-caption { display:grid; grid-template-columns:4.1rem minmax(0,1fr); gap:.28rem .7rem; align-items:baseline; }
+.xt-helpdesk .xt-caption > .xt-byline { grid-column:2; }
+.xt-helpdesk .xt-reference { font:500 .77rem var(--mono); color:var(--muted); }
+.xt-helpdesk .xt-notice { background:var(--xt-helpdesk-notice-paper); box-shadow:inset 3px 0 var(--accent); }
+.xt-helpdesk .xt-notice .xt-reference { color:var(--accent); font-weight:700; }
+.xt-helpdesk .xt-panel,.xt-helpdesk .xt-article { background:var(--surface); border-top:3px solid var(--ink); padding:clamp(1rem,3vw,2rem); }
+@media(max-width:700px){.xt-helpdesk .xt-index { grid-template-columns:minmax(0,1fr); }.xt-helpdesk .xt-caption { grid-template-columns:3rem minmax(0,1fr); }.xt-helpdesk .xt-register .xt-search { padding:.7rem; }}
+.xt-helpdesk .xt-mast { --focus:var(--xt-helpdesk-focus); }
