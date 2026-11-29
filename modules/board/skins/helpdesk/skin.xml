@@ -3,7 +3,7 @@
     <title xml:lang="ko">Helpdesk 게시판 스킨</title>
     <title xml:lang="en">Helpdesk Board</title>
     <description xml:lang="ko">기술 지원 포럼에 어울리는 Helpdesk 게시판 스킨입니다.</description>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <date>2026-11-29</date>
     <author link="https://github.com/YJSoft"><name xml:lang="ko">YJSoft</name></author>
     <license>GPL-2.0-or-later</license>

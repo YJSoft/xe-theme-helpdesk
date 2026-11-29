@@ -12,7 +12,9 @@
             $notices = ($category || $search_keyword) ? array() : (array)$notice_list;
             foreach (array($notices, (array)$document_list) as $group) {
                 foreach ($group as $doc) {
-                    $entries[$doc->document_srl] = $doc;
+                    if (!isset($entries[$doc->document_srl])) {
+                        $entries[$doc->document_srl] = $doc;
+                    }
                 }
             }
 
@@ -37,7 +39,7 @@
                 @php $number = 0; @endphp
                 @foreach ($entries as $doc)
                     @php $number++; @endphp
-                    @include('entry', array('doc' => $doc, 'featured' => false, 'number' => $number))
+                    @include('entry', array('lang' => $lang, 'module_info' => $module_info, 'doc' => $doc, 'featured' => false, 'number' => $number))
                 @endforeach
                 @if (!$entries)
                     <p class="xt-empty">{{ $lang->no_documents }}</p>
